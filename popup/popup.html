@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <title>訂位資料助手</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <main class="popup">
+    <header class="popup__header">
+      <h1>訂位資料助手</h1>
+      <button id="open-options" type="button" class="link-btn">管理設定檔</button>
+    </header>
+
+    <div class="field">
+      <label for="profile-select">選擇設定檔</label>
+      <select id="profile-select"></select>
+    </div>
+
+    <p id="empty-hint" class="hint" hidden>
+      還沒有任何設定檔，請先到「管理設定檔」新增一組。
+    </p>
+
+    <section id="profile-view" class="profile-view" hidden>
+      <button id="fill-page" type="button" class="primary-btn">⚡ 填入聯絡資料到目前頁面</button>
+      <p id="fill-status" class="fill-status" hidden></p>
+
+      <div class="row">
+        <span class="row__label">餐廳 / 場地</span>
+        <span class="row__value" data-field="restaurantName"></span>
+      </div>
+      <div class="row">
+        <span class="row__label">人數</span>
+        <span class="row__value" data-field="partySize"></span>
+        <button class="copy-btn" data-copy="partySize" type="button">複製</button>
+      </div>
+      <div class="row">
+        <span class="row__label">偏好日期</span>
+        <span class="row__value" data-field="preferredDateRange"></span>
+        <button class="copy-btn" data-copy="preferredDateRange" type="button">複製</button>
+      </div>
+      <div class="row">
+        <span class="row__label">偏好時段</span>
+        <span class="row__value" data-field="preferredTimeWindow"></span>
+        <button class="copy-btn" data-copy="preferredTimeWindow" type="button">複製</button>
+      </div>
+      <div class="row">
+        <span class="row__label">聯絡人</span>
+        <span class="row__value" data-field="contactName"></span>
+        <button class="copy-btn" data-copy="contactName" type="button">複製</button>
+      </div>
+      <div class="row">
+        <span class="row__label">電話</span>
+        <span class="row__value" data-field="contactPhone"></span>
+        <button class="copy-btn" data-copy="contactPhone" type="button">複製</button>
+      </div>
+      <div class="row">
+        <span class="row__label">Email</span>
+        <span class="row__value" data-field="contactEmail"></span>
+        <button class="copy-btn" data-copy="contactEmail" type="button">複製</button>
+      </div>
+      <div class="row row--notes">
+        <span class="row__label">備註</span>
+        <span class="row__value" data-field="notes"></span>
+        <button class="copy-btn" data-copy="notes" type="button">複製</button>
+      </div>
+
+      <button id="open-booking-url" type="button" class="primary-btn">開啟訂位連結（新分頁）</button>
+      <p class="disclaimer">
+        「填入」只會填姓名、電話、Email、備註，不會勾選條款或送出；送出前請自己確認內容。
+        快捷鍵：Alt+Shift+F（可在擴充功能的「鍵盤快速鍵」修改）。
+      </p>
+    </section>
+  </main>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

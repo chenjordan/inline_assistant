@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <title>訂位資料助手 - 管理設定檔</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <main class="layout">
+    <aside class="sidebar">
+      <h1>訂位設定檔</h1>
+      <ul id="profile-list" class="profile-list"></ul>
+      <button id="new-profile" type="button" class="primary-btn">＋ 新增設定檔</button>
+    </aside>
+
+    <section class="editor">
+      <p id="no-selection" class="hint">請從左側選擇或新增一組設定檔。</p>
+
+      <form id="profile-form" hidden>
+        <fieldset>
+          <legend>訂位偏好</legend>
+          <label>餐廳 / 場地名稱
+            <input name="restaurantName" type="text" required />
+          </label>
+          <label>訂位連結（只用來開啟新分頁）
+            <input name="bookingUrl" type="url" placeholder="https://inline.app/booking/..." />
+          </label>
+          <label>人數
+            <input name="partySize" type="text" placeholder="例如 4 大 1 小" />
+          </label>
+          <label>偏好日期區間
+            <input name="preferredDateRange" type="text" placeholder="例如 12/20-12/24" />
+          </label>
+          <label>偏好時段
+            <input name="preferredTimeWindow" type="text" placeholder="例如 18:00-19:30" />
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>聯絡資訊</legend>
+          <label>姓名
+            <input name="contactName" type="text" autocomplete="name" />
+          </label>
+          <label>電話
+            <input name="contactPhone" type="tel" autocomplete="tel" />
+          </label>
+          <label>Email
+            <input name="contactEmail" type="email" autocomplete="email" />
+          </label>
+          <label>備註
+            <textarea name="notes" rows="3" placeholder="例如需要兒童椅、慶生、過敏原"></textarea>
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>開搶提醒（選填）</legend>
+          <label>提醒時間
+            <input name="reminderAt" type="datetime-local" />
+          </label>
+          <p class="hint">到時間會跳出瀏覽器通知，點擊通知會開啟訂位連結，之後由你手動操作。</p>
+        </fieldset>
+
+        <div class="actions">
+          <button type="submit" class="primary-btn">儲存</button>
+          <button id="delete-profile" type="button" class="danger-btn">刪除</button>
+          <span id="status" class="status" role="status"></span>
+        </div>
+      </form>
+    </section>
+  </main>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

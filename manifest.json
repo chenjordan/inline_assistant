@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "訂位資料助手 (Booking Profile Assistant)",
+  "version": "0.2.0",
+  "description": "本機儲存訂位偏好與聯絡資訊，提供一鍵填入聯絡資料、一鍵複製與開搶時間提醒。只在你按下按鈕或快捷鍵時填入目前頁面，不會自動選位或送出。",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_page": "options/options.html",
+  "background": {
+    "service_worker": "background/service-worker.js",
+    "type": "module"
+  },
+  "permissions": ["storage", "alarms", "notifications", "activeTab", "scripting"],
+  "commands": {
+    "fill-contact": {
+      "suggested_key": { "default": "Alt+Shift+F" },
+      "description": "將目前設定檔的聯絡資料填入目前頁面"
+    }
+  }
+}
